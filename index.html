@@ -4,30 +4,26 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>ZekoStore - متجر تجريبي</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container">
       <h1 class="brand">ZekoStore</h1>
-      <div class="cart-btn" id="open-cart">
-        🛒 <span id="cart-count">0</span>
-      </div>
+      <div class="cart-btn" id="open-cart">🛒 <span id="cart-count">0</span></div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
       <h2>منتجات مميزة</h2>
-      <p>اختار المنتج واضغط أضف للسلة — هنرسل الطلب على واتساب.</p>
+      <p>اختار المنتج واضغط "أضف للسلة". الدفع آخر خطوة.</p>
     </section>
 
-    <section id="products" class="products-grid">
-      <!-- المنتجات هتتعمل ديناميك من script.js -->
-    </section>
+    <section id="products" class="products-grid"></section>
   </main>
 
-  <!-- سلة المشتريات -->
+  <!-- مودال السلة -->
   <div id="cart-modal" class="modal hidden">
     <div class="modal-content">
       <button class="close" id="close-cart">✖</button>
@@ -35,42 +31,35 @@
       <div id="cart-items"></div>
       <div class="cart-summary">
         <div>المجموع: <strong id="cart-total">0</strong> ج.م</div>
-        <button id="checkout-btn" class="primary">الدفع عبر واتساب</button>
+        <button id="checkout-btn" class="primary">الدفع</button>
       </div>
     </div>
   </div>
 
-  <!-- نافذة الدفع -->
+  <!-- مودال الدفع -->
   <div id="checkout-modal" class="modal hidden">
     <div class="modal-content">
       <button class="close" id="close-checkout">✖</button>
       <h3>بيانات العميل</h3>
       <form id="checkout-form">
-        <label>الاسم الكامل
-          <input type="text" id="customer-name" required />
-        </label>
-        <label>رقم الموبايل
-          <input type="tel" id="customer-phone" required placeholder="مثال: 01012345678"/>
-        </label>
-        <label>العنوان (الحي - المدينة)
-          <input type="text" id="customer-address" required />
-        </label>
-        <label>ملاحظات (اختياري)
-          <textarea id="customer-note"></textarea>
-        </label>
-
+        <label>الاسم الكامل<input type="text" id="customer-name" required /></label>
+        <label>رقم الموبايل<input type="tel" id="customer-phone" required placeholder="مثال: 01012345678"/></label>
+        <label>العنوان<input type="text" id="customer-address" required /></label>
+        <label>ملاحظات (اختياري)<textarea id="customer-note"></textarea></label>
         <div class="checkout-actions">
-          <button type="submit" class="primary">أرسل طلب على واتساب</button>
-          <button type="button" id="back-to-cart">العودة للسلة</button>
+          <button type="submit" class="primary">أرسل الطلب على واتساب</button>
         </div>
       </form>
+      <div id="instapay-box" class="hidden">
+        <p>لتحويل المبلغ عبر InstaPay اضغط هنا:</p>
+        <a href="https://ipn.eg/S/zeyadelshity2006/instapay/0PKuUA" target="_blank" id="instapay-link">zeyadelshity2006@instapay</a>
+        <p>المبلغ الإجمالي: <span id="instapay-amount">0</span> ج.م</p>
+      </div>
     </div>
   </div>
 
   <footer class="footer">
-    <div class="container">
-      <small>نسخة تجريبية — عدّل المنتجات في <code>script.js</code></small>
-    </div>
+    <small>نسخة تجريبية — عدّل المنتجات في <code>script.js</code></small>
   </footer>
 
   <script src="script.js"></script>
